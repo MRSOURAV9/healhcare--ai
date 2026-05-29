@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Healthcare Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Clinical Application Header Bar -->
+    <nav class="navbar liquid-glass">
+        <a href="{{ url_for('index') }}" class="nav-brand">AI HEALTHCARE ASSISTANT</a>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" style="color: #fff;">Dashboard</a>
+            <a href="{{ url_for('history_log') }}">Chat History</a>
+            <a href="{{ url_for('about_page') }}">About This App</a>
+            <span style="color:#475569; margin: 0 0.25rem;">|</span>
+            <span style="color:#94a3b8;">User: <strong style="color: #fff;">{{ current_user.username }}</strong></span>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Workspace Dashboard Layout -->
+    <main class="container">
+        
+        <!-- 1. Clinical Ingestion Portal Area -->
+        <div class="liquid-glass upload-panel" id="drop-zone">
+            <input type="file" id="file-input" name="files[]" multiple accept=".pdf, .png, .jpg, .jpeg" class="hidden">
+            
+            <div class="upload-content" id="upload-default">
+                <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem; filter: drop-shadow(0 0 8px rgba(6,182,212,0.4));">🔬</span>
+                <h3>Clinical Document Ingestion Portal</h3>
+                <p>Drag & drop diagnostic records or image assets here</p>
+                <span style="font-size: 0.75rem; color: #06b6d4; display:block; margin-top: 8px; opacity: 0.8;">Supported: PDF, PNG, JPG (Max 16MB)</span>
+            </div>
+
+            <div class="upload-content hidden" id="upload-status-container"></div>
+        </div>
+
+        <!-- 2. Context-Aware Conversational Chat Section -->
+        <div class="liquid-glass chat-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(6, 182, 212, 0.1); padding-bottom: 0.5rem;">
+                <h2 class="panel-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">💬 Clinical Assistant Chat</h2>
+                <button id="clear-chat-btn" style="background: transparent; border: none; color: #94a3b8; cursor: pointer; font-size: 0.8rem; font-weight: 500; transition: color 0.2s;">Reset History</button>
+            </div>
+            
+            <div class="chat-window" id="chat-window">
+                <div class="chat-bubble bot">
+                    Hello! I am your real-time clinical assistant. You can upload an analysis record above for file lookups, or directly type any general clinical/health-related queries below!
+                </div>
+            </div>
+            <form class="chat-form" id="chat-form">
+                <input type="text" id="chat-input" class="liquid-input" placeholder="Ask a general health question or file query..." required autocomplete="off">
+                <button type="submit" class="liquid-btn">SEND</button>
+            </form>
+        </div>
+
+        <!-- 3. Document Synthesis Insights Panel -->
+        <div class="liquid-glass side-panel">
+            <h2 class="panel-title">🧠 Document Insights</h2>
+            
+            <div id="results-area">
+                <div id="loading-spinner" class="hidden">
+                    <div class="spinner"></div>
+                    <p style="color:#06b6d4; margin-top:15px; font-weight: 500; font-size: 0.95rem;">Extracting clinical data...</p>
+                </div>
+
+                <!-- NEW INLINE SITE SECTION ERROR BOX BANNER -->
+                <div id="error-display" class="hidden error-box"></div>
+
+                <p style="color: rgba(255,255,255,0.4); text-align: center; margin: auto;" id="placeholder-text">
+                    Reports will appear here once a document is uploaded.
+                </p>
+                
+                <div id="clinical-output" class="hidden output-content"></div>
+                
+                <a id="download-btn" href="#" class="liquid-btn btn-download hidden">📥 Download PDF Report</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- INTERACTIVE LIGHTBOX POPUP MODAL FRAMEWORK -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <div id="modal-body-content" style="width: 100%; display: flex; justify-content: center; align-items: center;"></div>
+            <div id="modal-filename" style="margin-top: 12px; font-size: 0.85rem; color: #94a3b8; text-align: center; font-weight: 500; letter-spacing: 0.3px;"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

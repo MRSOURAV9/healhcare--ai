@@ -1,0 +1,8 @@
+flask
+flask_sqlalchemy
+flask_login
+pillow
+pdf2image
+google-genai
+reportlab
+gunicorn

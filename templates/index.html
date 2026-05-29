@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI HEALTHCARE ASSISTANT - Home</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🏥</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <script>if(localStorage.getItem('theme-layout')==='light'){document.body.classList.add('light-theme');}</script>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar liquid-glass">
+        <a href="{{ url_for('index') }}" class="nav-brand"><span class="brand-pulse"></span>AI HEALTHCARE ASSISTANT</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+        <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="active-nav">Home</a>
+            <a href="{{ url_for('history_log') }}">History </a>
+            <a href="{{ url_for('about_page') }}">About </a>
+            <button id="theme-toggle" class="theme-btn">☀️</button>
+            <div class="user-badge">
+                <span class="user-status-dot"></span>
+                <span class="user-name">{{ current_user.username }}</span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <!-- FRIENDLY INTRODUCTION BANNER (Right below the Navbar) -->
+    <section class="intro-wrapper">
+        <div class="liquid-glass intro-banner">
+            <h2>👋 Welcome to your Medical Assistant</h2>
+            <p>This smart workspace helps you read and make sense of messy health paperwork instantly. Simply upload your clinical recipt, lab reports, or doctor notes below. The AI will immediately create a plain-English summary for you, and you can chat with it to ask any health questions directly!</p>
+        </div>
+    </section>
+
+    <!-- Workspace Main Layout -->
+    <main class="container">
+        
+        <!-- File Uploader Pane -->
+        <div class="liquid-glass upload-panel" id="drop-zone">
+            <input type="file" id="file-input" name="files[]" multiple accept=".pdf, .png, .jpg, .jpeg" class="hidden">
+            <div class="upload-content" id="upload-default">
+                <div class="apple-icon-wrapper">🔬</div>
+                <h3>Upload Clinical Files</h3>
+                <p>Drag and drop your Clinical recipt, lab results, or doctor notes here</p>
+                <span class="support-badge">Supports PDF files or Photos up to 16MB</span>
+            </div>
+            <div class="upload-content hidden" id="upload-status-container"></div>
+        </div>
+
+        <!-- Chat Stream Pane -->
+        <div class="liquid-glass chat-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">💬 Chat with your Assistant</h2>
+                <button id="clear-chat-btn" class="reset-btn">Clear History</button>
+            </div>
+            <div class="chat-window" id="chat-window">
+                <div class="chat-bubble bot">Hello! I am your personal health assistant. You can upload a file above to review together, or type any general Health related questions below.</div>
+            </div>
+            <form class="chat-form" id="chat-form">
+                <input type="text" id="chat-input" class="liquid-input" placeholder="Ask a question about your files or general health..." required autocomplete="off">
+                <button type="submit" class="liquid-btn">SEND</button>
+            </form>
+        </div>
+
+        <!-- Document Summaries Pane -->
+        <div class="liquid-glass side-panel">
+            <h2 class="panel-title">📋 Summaries & Insights </h2>
+            <div id="results-area">
+                <div id="loading-spinner" class="hidden">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Reading your file lines carefully...</p>
+                </div>
+                <div id="error-display" class="hidden error-box"></div>
+                
+                <p class="placeholder-text-style" id="placeholder-text">
+                    Your summarized medical reports will appear here automatically as soon as you upload a file above.
+                </p>
+                
+                <div id="clinical-output" class="hidden output-content"></div>
+                <a id="download-btn" href="#" class="liquid-btn btn-download hidden">📥 Download PDF Summary</a>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="preview-modal" class="modal">
+        <div class="modal-content"><span class="close-modal" id="close-modal">&times;</span><div id="modal-body-content"></div><div id="modal-filename"></div></div>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

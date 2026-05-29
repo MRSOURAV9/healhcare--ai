@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI HEALTHCARE ASSISTANT - Logs</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🏥</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <script>if(localStorage.getItem('theme-layout')==='light'){document.body.classList.add('light-theme');}</script>
+
+    <nav class="navbar liquid-glass">
+        <a href="{{ url_for('index') }}" class="nav-brand"><span class="brand-pulse"></span> AI HEALTHCARE ASSISTANT</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+        <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('history_log') }}" class="active-nav">History </a>
+            <a href="{{ url_for('about_page') }}">About</a>
+            <button id="theme-toggle" class="theme-btn">☀️</button>
+            <div class="user-badge">
+                <span class="user-status-dot"></span>
+                <span class="user-name">{{ current_user.username }}</span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="split-history-container">
+        <div class="column-panel">
+            <h2 class="history-column-title">💬 Chat Assistant History</h2>
+            {% if chats %}
+                {% for item in chats %}
+                    <div class="history-card">
+                        <span class="history-timestamp">🕒 Mapped inside India Standard Time: {{ item.timestamp.strftime('%Y-%m-%d %H:%M IST') }}</span>
+                        <div class="history-query-box">💬 Query Parameters: {{ item.prompt }}</div>
+                        <div class="history-response-box">{{ item.clean_html | safe }}</div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="liquid-glass" style="padding: 2.5rem; text-align: center; color: var(--text-muted); font-weight:600;">Dialogue telemetry matrix history empty.</div>
+            {% endif %}
+        </div>
+
+        <div class="column-panel">
+            <h2 class="history-column-title">🧠 Document Insights History</h2>
+            {% if docs %}
+                {% for item in docs %}
+                    <div class="history-card">
+                        <span class="history-timestamp">🕒 Mapped inside India Standard Time: {{ item.timestamp.strftime('%Y-%m-%d %H:%M IST') }}</span>
+                        <div style="margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 6px;">
+                            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700; align-self:center;">📁 Ingested Template Item:</span>
+                            <div style="background: var(--input-bg); border: 2px solid var(--border-color); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; color: var(--text-primary); font-weight: 700;">📄 {{ item.filename }}</div>
+                        </div>
+                        <div class="history-response-box">{{ item.clean_html | safe }}</div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="liquid-glass" style="padding: 2.5rem; text-align: center; color: var(--text-muted); font-weight:600;">No historic document entries archived in database schemas.</div>
+            {% endif %}
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

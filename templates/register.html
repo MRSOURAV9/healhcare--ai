@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI HEALTHCARE ASSISTANT - Register</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🏥</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <script>if(localStorage.getItem('theme-layout')==='light'){document.body.classList.add('light-theme');}</script>
+
+    <nav class="navbar liquid-glass">
+        <a href="#" class="nav-brand" onclick="alert('Please complete registration to activate account workspace features.'); return false;"><span class="brand-pulse"></span> CLINICAL ASSISTANT</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+        <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('about_page') }}">About </a>
+            <button id="theme-toggle" class="theme-btn">☀️</button>
+        </div>
+    </nav>
+
+    <div class="auth-wrapper">
+        <div class="liquid-glass auth-panel">
+            <h2 style="text-align:center; font-weight:700;">Create Account</h2>
+            <p style="text-align:center; color:var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; font-weight:600;">Set up your custom workspace profile credentials</p>
+            
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="error-box" style="margin-bottom: 1rem; text-align: center;">
+                    {{ messages[0] }}
+                </div>
+              {% endif %}
+            {% endwith %}
+            
+            <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+                <input type="text" name="username" class="liquid-input" placeholder="Choose a Username" required autocomplete="off">
+                <input type="password" name="password" class="liquid-input" placeholder="Create a Secure Password" required>
+                <button type="submit" class="liquid-btn" style="width:100%; font-weight:700; margin-top: 0.5rem;">Register Profile</button>
+            </form>
+            
+            <p style="text-align:center; margin-top:2rem; font-size:0.9rem; color: var(--text-muted); font-weight:600;">
+                Already have an account? <a href="{{ url_for('login') }}" class="auth-link">Sign in here</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
